@@ -1,0 +1,16 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependency directories
+node_modules/
+
+# Production build output
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store

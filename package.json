@@ -1,0 +1,43 @@
+{
+  "name": "typescript-react-v49",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:project": "vitest run",
+    "test:tools": "node Tools/run-tool-checks.cjs",
+    "validate": "npm run typecheck && npm run build && npm run test:tools",
+    "tool:biome": "biome check Tools/biome",
+    "tool:dependency-cruiser": "depcruise --config Tools/dependency-cruiser/.dependency-cruiser.js src",
+    "tool:eslint-security": "eslint -c Tools/eslint-plugin-security/.eslintrc.json src",
+    "tool:fast-check": "node Tools/fast-check/run-fast-check.cjs",
+    "tool:jscpd": "jscpd src Tools/jscpd",
+    "tool:knip": "knip --config Tools/knip/knip.json",
+    "tool:lizard": "lizard src/utilities src/services",
+    "tool:sonarjs": "eslint -c Tools/sonarjs/.eslintrc.json src",
+    "tool:stryker": "stryker run Tools/stryker-mutator/stryker.conf.json",
+    "tool:ts-morph": "node Tools/ts-morph/run-ts-morph.cjs",
+    "tool:vitest": "vitest run --config Tools/vitest/vitest.config.ts"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.11.9",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "fast-check": "^3.15.0",
+    "ts-morph": "^17.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "4.9.5",
+    "vite": "^4.5.2",
+    "vitest": "^0.34.6"
+  }
+}
